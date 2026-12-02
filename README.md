@@ -46,7 +46,7 @@ flowchart LR
     V1 -- green --> B
     V2 -- green --> R
     R -- feedback, word for word --> B
-    V3 -- "good" --> L([Live app])
+    V3 -- "good" --> L([App accepted, run closed])
 ```
 
 | # | Stage | Mode | Agent instructions (`skills/`) | End-of-stage check (`validators/`) |
@@ -165,6 +165,11 @@ with `claude plugin test .` inside `mod/`; they need the mod API types generated
 - **Code** (Python, JavaScript, TypeScript, shell, JSON graphs): [Apache 2.0](LICENSE), see [NOTICE](NOTICE).
 - **Text** (skills, `docs/`, `legacy/`, READMEs, graph text): [CC BY 4.0](LICENSE-docs).
 - Third-party dependencies: [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## See also
+
+- [flux](https://github.com/anthohunt/flux): the engine that plays the graphs.
+- [agent-pipeline](https://github.com/anthohunt/agent-pipeline): the companion pipeline for AI agents, shown on the same project page.
 
 ## Author
 

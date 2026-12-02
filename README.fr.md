@@ -50,7 +50,7 @@ flowchart LR
     V1 -- vert --> B
     V2 -- vert --> R
     R -- retours, mot pour mot --> B
-    V3 -- « c'est bon » --> L([App en ligne])
+    V3 -- "« c'est bon »" --> L([App acceptée, run close])
 ```
 
 | # | Étape | Mode | Consignes des agents (`skills/`) | Contrôle de fin d'étape (`validators/`) |
@@ -175,6 +175,11 @@ et ne sont donc pas dans la CI.
 - **Code** (Python, JavaScript, TypeScript, shell, graphes JSON) : [Apache 2.0](LICENSE), voir [NOTICE](NOTICE).
 - **Textes** (consignes, `docs/`, `legacy/`, README, textes des graphes) : [CC BY 4.0](LICENSE-docs).
 - Dépendances tierces : [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Voir aussi
+
+- [flux](https://github.com/anthohunt/flux) : le moteur qui joue les graphes.
+- [agent-pipeline](https://github.com/anthohunt/agent-pipeline) : la pipeline sœur, pour les agents IA, présentée sur la même fiche.
 
 ## Auteur
 
