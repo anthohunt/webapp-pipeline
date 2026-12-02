@@ -20,10 +20,10 @@ peut changer). Deux réglages : `programme` (chemin de `mod/programme/webapp.py`
 (`utilisateur@machine`, quand la session ne tourne pas sur ce serveur).
 
 Dans une session Claude Code : `/webapp <projet>`. Le volet s'ouvre à droite, la
-bande au-dessus de l'invite dit où on en est et ce qui t'attend. Le message suivant est le pitch. `/webapp` seul
+bande au-dessus de l'invite dit où on en est et ce qui vous attend. Le message suivant est le pitch. `/webapp` seul
 rouvre le volet ; `/webapp off` détache la session.
 
-Le volet : ce qui t'attend en tête (avec le bouton « Lancer la construction » / « Relancer », ou « C'est bon » /
+Le volet : ce qui vous attend en tête (avec le bouton « Lancer la construction » / « Relancer », ou « C'est bon » /
 « Il a des retours » pendant la revue), les liens maquette, app et vidéo (copiables pour le client), puis les 3 étapes
 et leurs sous-étapes ; pendant la construction, les jalons un par un.
 
