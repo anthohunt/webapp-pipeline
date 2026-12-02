@@ -62,10 +62,10 @@ table above is the mapping to the three stages.
 
 The [project page](https://ingevision.cloud/?lang=en&p=pipeline) lists these apps as built with the pipeline:
 
-| [Constellation](https://constellation.ingevision.cloud/) | [Plein & Trajet](https://plein-et-trajet.vercel.app/) | Chorus Comedy Life |
+| [Constellation](https://constellation.ingevision.cloud/) | [Plein & Trajet](https://plein-et-trajet.vercel.app/) | [Chorus Comedy Life](https://github.com/anthohunt/chorus-comedy-life) |
 |---|---|---|
 | ![Constellation](docs/img/built-constellation.webp) | ![Plein & Trajet](docs/img/built-plein-et-trajet.webp) | ![Chorus Comedy Life](docs/img/built-chorus.webp) |
-| a map of AI news sources by topic and reliability | the cheapest fuel stations around a trip | a live show console: cues, ambiences, volumes |
+| choose a topic to monitor, receive a newsletter, rate it, improve the next ones | fuel prices and trip cost | sound desk for a musical |
 
 ## Try it without an account
 
