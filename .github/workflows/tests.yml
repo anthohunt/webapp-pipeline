@@ -23,6 +23,8 @@ jobs:
           python -m pip install --quiet -r requirements.txt ruff
       - name: Lint (pyflakes rules)
         run: ruff check --select F,EXE .
+      - name: Design graph in sync with the main graph
+        run: python tools/sync-webapp-design.py --check
       - name: Check the graphs
         run: python "$FLUX_HOME/runtime/verifier-graphes.py" workflows/*.json
       - name: Launcher, status and check tests
