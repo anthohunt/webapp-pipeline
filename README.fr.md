@@ -30,7 +30,7 @@ suivante ne démarre pas.
 | Dossier | Ce qu'il contient |
 |---|---|
 | `workflows/` | les graphes : `webapp.json` (les 3 nœuds) et `webapp-design.json` (le seul nœud « concevoir », régénéré par `tools/sync-webapp-design.py`) |
-| `skills/` | les consignes des agents, une par dossier (`<nom>/SKILL.md`) : `pipeline-step1` à `pipeline-step4.5`, `pipeline-revue`, `pipeline-status`, `webapp-start` |
+| `skills/` | les consignes des agents, une par dossier (`<nom>/SKILL.md`) : `pipeline-step1` à `pipeline-step4.5`, `pipeline-revue`, `webapp-start` |
 | `validators/` | les contrôles de fin d'étape (`webapp_concevoir.py`, `webapp_construire.py`, `webapp_revue.py` et les moments qu'ils appellent) |
 | `tools/` | le lanceur de l'étape 2 (`webapp-lancer.py`), son état (`webapp-etat.py`), la publication de la maquette (`publier-design.sh`), le tournage optionnel (`webapp-tourner.py`, `webapp-sonde.mjs`) |
 | `mod/` | un mod de Claude Code : volet de suivi, bande au-dessus de l'invite, décisions du client gardées mot pour mot (`/webapp <projet>`) |
