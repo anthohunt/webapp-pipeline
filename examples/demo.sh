@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Démonstration de bout en bout, sans compte Claude : tout ce que la pipeline fait AVANT de lancer un agent.
 #
-#   bash exemple/demo.sh
+#   bash examples/demo.sh
 #
 # 1. crée une run « covoiturage-facile » (projet inventé) avec le moteur flux ;
 # 2. écrit le brief du nœud « concevoir » : objectif, check-list et consignes (skills/) injectées ;

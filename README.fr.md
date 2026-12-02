@@ -35,7 +35,7 @@ suivante ne démarre pas.
 | `tools/` | le lanceur de l'étape 2 (`webapp-lancer.py`), son état (`webapp-etat.py`), la publication de la maquette (`publier-design.sh`), le tournage optionnel (`webapp-tourner.py`, `webapp-sonde.mjs`) |
 | `mod/` | un mod de Claude Code : volet de suivi, bande au-dessus de l'invite, décisions du client gardées mot pour mot (`/webapp <projet>`) |
 | `docs/` | le design des 3 étapes et le contrat des fichiers entre graphe, outils et module |
-| `exemple/` | `demo.sh` : démonstration de bout en bout sans compte |
+| `examples/` | `demo.sh` : démonstration de bout en bout sans compte |
 | `tests/` | tests du lanceur, de l'état et des contrôles |
 | `legacy/` | anciennes étapes « durcissement » et « livraison » (`pipeline-step5/6`), hors du graphe |
 
@@ -66,10 +66,10 @@ Vérifier l'installation :
 python3 "$FLUX_HOME/runtime/verifier-graphes.py" workflows/*.json   # → GRAPHES CONFORMES
 FLUX_HOME="$FLUX_HOME" python3 -m unittest discover -s tests         # tests du lanceur et des contrôles
 python3 -m unittest discover -s mod/programme/tests                  # tests du programme du module
-bash exemple/demo.sh                                                 # démonstration de bout en bout
+bash examples/demo.sh                                                 # démonstration de bout en bout
 ```
 
-`exemple/demo.sh` crée une run « covoiturage-facile » (projet inventé), écrit le brief du nœud « concevoir » avec
+`examples/demo.sh` crée une run « covoiturage-facile » (projet inventé), écrit le brief du nœud « concevoir » avec
 ses consignes, montre le contrôle de l'étape 1 rouge sur une run vide, puis vert pour les contrôles des étapes sur
 une run finie d'exemple, lit l'état de la construction et demande au lanceur ce qu'il ferait. **Tout cela tourne sans
 compte.** La suite — la conversation de conception et les agents de construction — exige Claude Code connecté.

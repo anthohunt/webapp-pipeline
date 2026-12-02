@@ -30,4 +30,4 @@ jobs:
       - name: Module program tests
         run: python -m unittest discover -s mod/programme/tests -v
       - name: End-to-end demo (no account)
-        run: bash exemple/demo.sh
+        run: bash examples/demo.sh

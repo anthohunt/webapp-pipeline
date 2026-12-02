@@ -36,7 +36,7 @@ does not start.
 | `tools/` | the stage 2 launcher (`webapp-lancer.py`), its status (`webapp-etat.py`), mockup publishing (`publier-design.sh`), optional filming (`webapp-tourner.py`, `webapp-sonde.mjs`) |
 | `mod/` | a Claude Code mod: tracking pane, band above the prompt, client decisions kept word for word (`/webapp <project>`) |
 | `docs/` | the design of the 3 stages and the file contract between graph, tools and module |
-| `exemple/` | `demo.sh`: end-to-end demonstration, no account needed |
+| `examples/` | `demo.sh`: end-to-end demonstration, no account needed |
 | `tests/` | tests of the launcher, the status tool and the checks |
 | `legacy/` | former "hardening" and "delivery" stages (`pipeline-step5/6`), outside the graph |
 
@@ -67,10 +67,10 @@ Check the install:
 python3 "$FLUX_HOME/runtime/verifier-graphes.py" workflows/*.json   # → GRAPHES CONFORMES
 FLUX_HOME="$FLUX_HOME" python3 -m unittest discover -s tests         # launcher and check tests
 python3 -m unittest discover -s mod/programme/tests                  # module program tests
-bash exemple/demo.sh                                                 # end-to-end demonstration
+bash examples/demo.sh                                                 # end-to-end demonstration
 ```
 
-`exemple/demo.sh` creates a run called "covoiturage-facile" (an invented project), writes the brief of the design node
+`examples/demo.sh` creates a run called "covoiturage-facile" (an invented project), writes the brief of the design node
 with its instructions, shows the stage 1 check red on an empty run, then green for the stage checks on a finished sample
 run, reads the build status and asks the launcher what it would do. **All of this runs without an account.** What
 follows (the design conversation and the build agents) requires Claude Code signed in.
