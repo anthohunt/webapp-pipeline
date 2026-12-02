@@ -10,7 +10,7 @@ mutation — un fichier qui manque, un écran inconnu, un tour non traité… �
 le contrôle la refuse avec le bon contrat. Un contrôle qui laisse passer une mutation
 est un contrôle qui ne contrôle rien.
 """
-import importlib.util, json, os, pathlib, shutil, sys, tempfile, time, unittest
+import importlib.util, json, os, pathlib, shutil, tempfile, time, unittest
 
 ICI = pathlib.Path(__file__).resolve().parent
 VAL = ICI.parent / 'validators'
