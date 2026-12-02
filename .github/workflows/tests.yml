@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      FLUX_HOME: ${{ github.workspace }}/vendor/flux
+      # flux engine version the tests run against
+      FLUX_REF: 1ae22aad882a2c37b160055bb3448908d913dd4a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the flux engine
+        run: |
+          git clone --quiet https://github.com/anthohunt/flux "$FLUX_HOME"
+          git -C "$FLUX_HOME" checkout --quiet "$FLUX_REF"
+          python -m pip install --quiet -r "$FLUX_HOME/requirements.txt"
+      - name: Check the graphs
+        run: python "$FLUX_HOME/runtime/verifier-graphes.py" workflows/*.json
+      - name: Launcher, status and check tests
+        run: python -m unittest discover -s tests -v
+      - name: Module program tests
+        run: python -m unittest discover -s mod/programme/tests -v
+      - name: End-to-end demo (no account)
+        run: bash exemple/demo.sh
