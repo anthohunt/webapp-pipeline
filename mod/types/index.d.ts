@@ -32,7 +32,7 @@ export type Etape = {
 
 export type Jalon = { id: string; titre?: string; statut?: string }
 
-/** Le suivi de l'étape 2, rendu par flux/tools/webapp-etat.py (contrat du 24/10). */
+/** Le suivi de l'étape 2, rendu par tools/webapp-etat.py (voir docs/2026-10-24-webapp-3-etapes-contrat.md). */
 export type Construction = {
   indisponible?: string
   en_cours?: boolean
