@@ -9,7 +9,12 @@ pas.
 Rien n'est recopié à la main : toute retouche du nœud « concevoir » se propage en
 relançant ce script. Un contenu dupliqué à la main finirait par diverger.
 """
-import json, pathlib, sys
+import argparse, json, pathlib
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument('--check', action='store_true',
+                help="n'écrit rien ; sort en erreur si webapp-design.json n'est plus à jour")
+args = ap.parse_args()
 
 W = pathlib.Path(__file__).resolve().parent.parent / 'workflows'
 NOEUD = 'concevoir'
@@ -35,5 +40,12 @@ dst = {
     'workspace_root': '~/webapp-design-runs',
     'nodes': [noeud],
 }
-(W / 'webapp-design.json').write_text(json.dumps(dst, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+texte = json.dumps(dst, ensure_ascii=False, indent=2) + '\n'
+if args.check:
+    actuel = (W / 'webapp-design.json').read_text(encoding='utf-8')
+    if actuel != texte:
+        raise SystemExit('webapp-design.json n\'est plus à jour : lancer tools/sync-webapp-design.py')
+    print('webapp-design.json à jour')
+    raise SystemExit(0)
+(W / 'webapp-design.json').write_text(texte, encoding='utf-8')
 print('webapp-design.json régénéré depuis le nœud « %s » de webapp.json' % NOEUD)

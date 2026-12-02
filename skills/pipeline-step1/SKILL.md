@@ -348,13 +348,14 @@ The artifact URL of the live skeleton (one line).
 
 ## Sub-step G — Graphify (optional, non-blocking)
 
+Only if the `graphify` package is already installed (`python -c "import graphify"` succeeds):
+
 ```bash
-python -c "import graphify" 2>/dev/null || pip install graphify -q 2>/dev/null || echo "graphify install skipped"
-python -m graphify install 2>/dev/null || true
-python -m graphify hook install 2>/dev/null || true
+python -m graphify install
 ```
 
-Skip if `graphify-out/graph.json` already exists. Failures are logged, not blocking.
+Never install the package, and never install its git hooks (`graphify hook install`), without asking the user
+first. Skip if `graphify-out/graph.json` already exists. Failures are logged, not blocking.
 
 ---
 
@@ -393,6 +394,6 @@ End with:
 
 ## Legacy Flow (fallback)
 
-If Claude Design is unavailable (404, admin-disabled, rollout pending) and the user wants to proceed anyway, the previous Playwright-based flow (design-profile extraction, 5-preset templates, pipeline neutral architecture-map.html, dual-layer mockup.html) lives in git history at commit preceding this rewrite. Restore locally if needed.
+If Claude Design is unavailable (404, admin-disabled, rollout pending) and the user wants to proceed anyway, the previous Playwright-based flow (design-profile extraction, 5-preset templates, pipeline neutral architecture-map.html, dual-layer mockup.html) is not part of this repository.
 
 Preferred behavior: **wait for Claude Design access** rather than fall back. The legacy flow is deprecated.

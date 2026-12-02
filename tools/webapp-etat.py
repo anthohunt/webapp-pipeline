@@ -23,7 +23,16 @@ DEPOT = ICI.parent    # racine du dépôt webapp-pipeline
 # Le moteur flux est une dépendance : FLUX_HOME, sinon le clone conseillé par le README (vendor/flux).
 FLUX = pathlib.Path(os.environ.get('FLUX_HOME') or DEPOT / 'vendor' / 'flux')
 sys.path.insert(0, str(FLUX / 'runtime'))
-import socle  # noqa: E402
+try:
+    import socle  # noqa: E402
+except ImportError:
+    if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
+        print(__doc__.strip())
+        sys.exit(0)
+    # le module /webapp n'attend qu'une ligne JSON, même quand le moteur manque
+    print(json.dumps({'indisponible': f'moteur flux introuvable dans {FLUX} : le cloner '
+                      '(README, « Install ») ou poser FLUX_HOME'}, ensure_ascii=False))
+    sys.exit(2)
 
 WF = 'webapp'
 NOEUD = 'construire'
@@ -198,6 +207,9 @@ def etat(ws):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[1] in ('-h', '--help'):
+        print(__doc__.strip())
+        return 0
     if len(argv) != 2 or argv[1].startswith('-'):
         print(json.dumps({'indisponible': 'usage : webapp-etat.py <workspace>'}, ensure_ascii=False))
         return 2

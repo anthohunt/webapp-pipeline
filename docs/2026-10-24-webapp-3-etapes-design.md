@@ -1,6 +1,4 @@
-# Three-stage web app pipeline: design (24 October 2026)
-
-> This document is in French.
+# Pipeline web app en trois étapes : conception (24 octobre 2026)
 
 Design validé le 24/10/2026.
 
@@ -21,7 +19,7 @@ coûtent environ 2 jours pour une app de taille moyenne (mesuré sur une run d'e
   des livrables explicites, jugés par le gate.
 
 ### 2. Construire — autonome (serveur)
-• Découpage en jalons = groupes d'écrans du mockup (règle du 20/08 conservée, contrat C7).
+• Découpage en jalons = groupes d'écrans du mockup (chaque jalon nomme les écrans du mockup qu'il porte : contrôle C7 de `validators/webapp_approbation.py`).
 • Cycle allégé par jalon : **bâtisseur** puis **vérificateur indépendant** qui rejoue les
   histoires avec captures ; puis tests, commit, mise en ligne. (Remplace bâtisseur → évaluateur
   → descripteur → auditeur → contre-évaluateur.)

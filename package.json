@@ -1,0 +1,10 @@
+{
+  "name": "webapp-pipeline-tools",
+  "private": true,
+  "description": "Node dependency of the optional page probe (tools/webapp-sonde.mjs).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.47.0"
+  }
+}

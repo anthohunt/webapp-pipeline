@@ -1,6 +1,6 @@
-# Web app: Claude Code module
+# Module Claude Code de la pipeline web app
 
-> This document is in French.
+*[English summary in the main README](../README.md#repository-layout).*
 
 Conduit une run de la pipeline web app en 3 étapes, du pitch au « good » du client (design :
 `docs/2026-10-24-webapp-3-etapes-design.md` ; fichiers et commandes : `docs/2026-10-24-webapp-3-etapes-contrat.md`,
@@ -20,10 +20,10 @@ peut changer). Deux réglages : `programme` (chemin de `mod/programme/webapp.py`
 (`utilisateur@machine`, quand la session ne tourne pas sur ce serveur).
 
 Dans une session Claude Code : `/webapp <projet>`. Le volet s'ouvre à droite, la
-bande au-dessus de l'invite dit où on en est et ce qui t'attend. Le message suivant est le pitch. `/webapp` seul
+bande au-dessus de l'invite dit où on en est et ce qui vous attend. Le message suivant est le pitch. `/webapp` seul
 rouvre le volet ; `/webapp off` détache la session.
 
-Le volet : ce qui t'attend en tête (avec le bouton « Lancer la construction » / « Relancer », ou « C'est bon » /
+Le volet : ce qui vous attend en tête (avec le bouton « Lancer la construction » / « Relancer », ou « C'est bon » /
 « Il a des retours » pendant la revue), les liens maquette, app et vidéo (copiables pour le client), puis les 3 étapes
 et leurs sous-étapes ; pendant la construction, les jalons un par un.
 

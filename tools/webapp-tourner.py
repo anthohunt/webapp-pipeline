@@ -226,7 +226,8 @@ def preparer_outils(auto):
     try:
         import edge_tts  # noqa: F401
     except ImportError:
-        raise Echec("module Python edge_tts absent : pip install --user --break-system-packages edge-tts pyyaml")
+        raise Echec("module Python edge_tts absent : dans un environnement virtuel, "
+                    "python3 -m pip install -r requirements-video.txt")
     shim = os.path.join(auto, "bin")
     os.makedirs(shim, exist_ok=True)
     py = os.path.join(shim, "python")

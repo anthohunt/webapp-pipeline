@@ -12,6 +12,9 @@ import importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, tim
 DEPOT = pathlib.Path(__file__).resolve().parent.parent
 LANCER = DEPOT / 'tools' / 'webapp-lancer.py'
 ETAT = DEPOT / 'tools' / 'webapp-etat.py'
+FLUX = pathlib.Path(os.environ.get('FLUX_HOME') or DEPOT / 'vendor' / 'flux')
+# Sans le moteur flux (dépendance clonée à part, voir le README), ces tests sautent au lieu d'échouer en masse.
+SANS_FLUX = not (FLUX / 'runtime' / 'socle.py').exists()
 
 FAUX_MOTEUR = r'''
 import json, os, pathlib, sys
@@ -70,6 +73,7 @@ def charger_lanceur():
     return m
 
 
+@unittest.skipIf(SANS_FLUX, f'moteur flux absent de {FLUX} : le cloner (README, « Install ») ou poser FLUX_HOME')
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix='webapp-lanceur-'))

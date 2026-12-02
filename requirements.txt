@@ -1,0 +1,2 @@
+# Runtime: the pipeline itself only needs the standard library; the flux engine needs jsonschema.
+jsonschema>=4.18

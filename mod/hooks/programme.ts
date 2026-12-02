@@ -11,7 +11,7 @@ export function reglerProgramme(chemin: string | undefined): void {
 
 export type Reponse<T> = { ok: true; resultat: T } | { ok: false; refus: string }
 
-/** Le client SSH sous Windows : celui de Git (l'OpenSSH de Windows lancé par Claude Code reste bloqué, essai du 15/10). */
+/** Le client SSH sous Windows : celui de Git (l'OpenSSH de Windows, lancé par Claude Code, reste bloqué). */
 export const SSH_WINDOWS = 'C:\\Program Files\\Git\\usr\\bin\\ssh.exe'
 
 /** La ligne de commande : python3 en local, sinon SSH vers l'hôte (l'utilisateur qui possède les runs). */

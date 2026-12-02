@@ -1,0 +1,4 @@
+# Optional demo video (tools/webapp-tourner.py), only with WEBAPP_VIDEO=1 and the external filming tool.
+-r requirements.txt
+pyyaml>=6.0
+edge-tts>=6.1
