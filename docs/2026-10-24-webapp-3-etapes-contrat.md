@@ -1,7 +1,5 @@
 # Pipeline web app en trois étapes : contrat entre le graphe, le tournage et le module (24 octobre 2026)
 
-> This document is in French.
-
 Design : `docs/2026-10-24-webapp-3-etapes-design.md`. Ce fichier fixe ce que chaque morceau lit et écrit,
 pour que le graphe (`workflows/webapp.json` + skills `pipeline-step*`), le tournage automatique
 (`tools/webapp-tourner.py`) et le module Claude Code (`$WEBAPP_PIPELINE_HOME/mod`) se branchent sans se

@@ -1,7 +1,5 @@
 # Pipeline web app en trois étapes : conception (24 octobre 2026)
 
-> This document is in French.
-
 Design validé le 24/10/2026.
 
 ## Problème
