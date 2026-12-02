@@ -35,7 +35,14 @@ DEPOT = ICI.parent    # racine du dépôt webapp-pipeline
 # Le moteur flux est une dépendance : FLUX_HOME, sinon le clone conseillé par le README (vendor/flux).
 FLUX = pathlib.Path(os.environ.get('FLUX_HOME') or DEPOT / 'vendor' / 'flux')
 sys.path.insert(0, str(FLUX / 'runtime'))
-import socle  # noqa: E402
+try:
+    import socle  # noqa: E402
+except ImportError:
+    if __name__ == '__main__' and ('-h' in sys.argv or '--help' in sys.argv):
+        print(__doc__.strip())
+        sys.exit(0)
+    sys.exit(f"moteur flux introuvable dans {FLUX} : le cloner (voir le README, « Install ») "
+             "ou poser FLUX_HOME.")
 
 WF = 'webapp'
 NOEUD = 'construire'

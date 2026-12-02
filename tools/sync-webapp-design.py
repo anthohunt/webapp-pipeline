@@ -9,7 +9,9 @@ pas.
 Rien n'est recopié à la main : toute retouche du nœud « concevoir » se propage en
 relançant ce script. Un contenu dupliqué à la main finirait par diverger.
 """
-import json, pathlib, sys
+import argparse, json, pathlib
+
+argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
 
 W = pathlib.Path(__file__).resolve().parent.parent / 'workflows'
 NOEUD = 'concevoir'
