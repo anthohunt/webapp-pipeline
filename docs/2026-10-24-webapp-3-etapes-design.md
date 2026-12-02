@@ -1,4 +1,4 @@
-# Three-stage web app pipeline: design (24 October 2026)
+# Pipeline web app en trois étapes : conception (24 octobre 2026)
 
 > This document is in French.
 

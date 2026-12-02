@@ -1,4 +1,4 @@
-# Three-stage web app pipeline: contract between the graph, the filming and the module (24 October 2026)
+# Pipeline web app en trois étapes : contrat entre le graphe, le tournage et le module (24 octobre 2026)
 
 > This document is in French.
 
