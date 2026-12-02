@@ -11,6 +11,8 @@
 # 5. lit l'état de la construction (tools/webapp-etat.py) ;
 # 6. demande au lanceur de l'étape 2 ce qu'il ferait (--dry-run) : il refuse, l'étape 1 n'a rien livré.
 # La suite (conversation de conception, agents de construction) exige Claude Code connecté à un compte.
+# Tout s'écrit dans un dossier temporaire (runs et état du moteur), supprimé à la fin ;
+# DEMO_GARDER=1 le garde pour l'inspecter.
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")/.." && pwd)"
 export WEBAPP_PIPELINE_HOME="${WEBAPP_PIPELINE_HOME:-$ICI}"
@@ -21,15 +23,20 @@ export FLUX_VALIDATORS_PATH="${FLUX_VALIDATORS_PATH:-$WEBAPP_PIPELINE_HOME/valid
 export WEBAPP_VIDEO="${WEBAPP_VIDEO:-0}"
 [ -f "$FLUX_HOME/runtime/run-node.py" ] || { echo "moteur flux introuvable : FLUX_HOME=$FLUX_HOME (voir le README)"; exit 1; }
 
+DEMO="$(mktemp -d)"
+if [ "${DEMO_GARDER:-0}" = 1 ]; then trap 'echo "(dossier de la démo gardé : $DEMO)"' EXIT; else trap 'rm -rf "$DEMO"' EXIT; fi
+export FLUX_STATE_DIR="$DEMO/state"
+
 titre() { printf '\n== %s\n' "$1"; }
 
 titre "1. Nouvelle run"
-WS="$(python3 "$FLUX_HOME/runtime/new-run.py" webapp covoiturage-facile | tail -1)"
+# la racine des runs du graphe est ~/webapp-runs : HOME pointe ici vers le dossier de la démo
+WS="$(HOME="$DEMO" python3 "$FLUX_HOME/runtime/new-run.py" webapp covoiturage-facile | tail -1)"
 echo "workspace : $WS"
 
 titre "2. Brief du nœud « concevoir » (étape interactive : le moteur ne la lance pas)"
 python3 "$FLUX_HOME/runtime/run-node.py" webapp concevoir --workspace "$WS" --brief-only
-ETAT="${FLUX_STATE_DIR:-$FLUX_HOME/state}/webapp/$(basename "$WS")/concevoir"
+ETAT="$FLUX_STATE_DIR/webapp/$(basename "$WS")/concevoir"
 echo "brief : $(wc -c < "$ETAT/brief.md") octets ; consignes injectées : $(grep -c '^# Pipeline Step\|^# Étape\|^# pipeline-step' "$ETAT/sys.md" || true) skill(s)"
 
 titre "3. Contrôle de fin d'étape 1 sur la run vide (rouge attendu)"
@@ -40,7 +47,7 @@ echo "rouge, $(grep -c '^ *[0-9]' "$WS/gate.txt" || true) défaut(s) ; les trois
 grep '^ *[0-9]' "$WS/gate.txt" | head -3
 
 titre "4. Livrables d'une run finie (exemple inventé), contrôles des étapes"
-FINI="$(mktemp -d)/covoiturage-facile-fini"
+FINI="$DEMO/covoiturage-facile-fini"
 python3 -c "import pathlib, sys; sys.path.insert(0, '$WEBAPP_PIPELINE_HOME/tests'); import test_webapp_3_etapes as t; t.fabriquer(pathlib.Path('$FINI'))"
 for v in webapp-parcours webapp-construire webapp-revue; do
   python3 "$FLUX_HOME/runtime/validate.py" "$v" "$FINI" 2>/dev/null && echo "$v : vert" || { echo "$v : rouge"; exit 1; }
